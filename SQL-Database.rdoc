@@ -1,0 +1,65 @@
+This is how I envision the SQL database, thoughts?	
+							
+	QB Table	
+	qbid	name	pos	height	weight	40 yd	etc	
+								
+
+CREATE TABLE QB (
+	qbid	VARCHAR(20),	#hash of name
+	name	VARCHAR(20),
+	pos	VARCHAR(2),
+	height 	INTEGER(2),		#combine stats
+	weight	INTEGER(3),
+	40yd	REAL(3),
+	Etc….
+	PRIMARY KEY (qbid),
+UNIQUE(name));
+
+						
+	Statistics	
+	qbid	ptid	ftid	etc	year	
+						
+
+CREATE TABLE STATISTICS (
+	qbid	VARCHAR(20),
+	ptid	VARCHAR(20),
+	ftid	VARCHAR(20),
+	etc…,
+year	INTEGER(4),
+PRIMARY KEY(qbid, year),
+FOREIGN KEY(qbid) REFERENCES QB(qbid),
+FOREIGN KEY(ptid) REFERENCES PASSING(ptid),
+FOREIGN KEY(ftid) REFERENCES FANTASY(ftid));
+								
+	Passing	
+	ptid	qbid	year	age	tm 	no	etc	
+								
+
+CREATE TABLE PASSING (
+ptid	VARCHAR(20),
+qbid	VARCHAR(20),
+year	INTEGER NOT NULL,
+age	INTEGER,
+tm	VARCHAR(3),
+no	INTEGER,
+G	INTEGER,
+etc….,
+PRIMARY KEY (ptid),	#combination of qbid and year
+FOREIGN KEY(qbid) REFERENCES QB(qbid));
+
+								
+	Fantasy	
+	ftid	qbid	year	age	G	pts	etc	
+								
+
+CREATE TABLE FANTASY (
+	ftid	VARCHAR(20),
+qbid 	VARCHAR(20),
+	year	INTEGER NOT NULL,
+	age	INTEGER,
+	G	INTEGER,
+	Pts	INTEGER,
+	Etc….
+	PRIMARY KEY (ftid),
+	FOREIGN KEY(qbid) REFERENCES QB(qbid));
+
