@@ -176,6 +176,7 @@ COMBINED TABLE
 
    CREATE TABLE COMBINED (
      pid        INTEGER,
+     tid        INTEGER,
      year       INTEGER,
      ptid       INTEGER,
      aptid      INTEGER,
@@ -183,8 +184,48 @@ COMBINED TABLE
      rerutid    INTEGER,
      ftid       INTEGER,  
      FOREIGNKEY(PID) REFERENCES COMBINE(PID),
+     FOREIGNKEY(TID) REFERENCES TEAM(TID)
      FOREIGNKEY(PTID) REFERENCES PASSING(PTID),
      FOREIGNKEY(APTID) REFERENCES ADJ_PASSING(APTID),
      FOREIGNKEY(RURETID) REFERENCES RUSHING_AND_RECEIVING(RURETID),
      FOREIGNKEY(RERUTID) REFERENCES RECEIVING_AND_RUSHING(RERUTID),
      FOREIGNKEY(FTID) REFERENCES FANTASY(FTID))
+
+
+TEAM STATS
+
+  CREATE TABLE TEAM (
+    tid         INTEGER,
+    year        INTEGER,
+    Player      VARCHAR(20),
+    PF          INTEGER,
+    Yds         INTEGER,
+    Ply         INTEGER,
+    Y/P         REAL,
+    TO          INTEGER,
+    FL          INTEGER,
+    PASS1stD    INTEGER,
+    Cmp         INTEGER,
+    PASSAtt     INTEGER,
+    PASSYds     INTEGER,
+    PASSTD      INTEGER,
+    Int         INTEGER,
+    NY/A        REAL,
+    RUSH1stD    INTEGER,
+    RUSHAtt     INTEGER,
+    RUSHYds     INTEGER,
+    RUSHTD      INTEGER,   
+    RUSHY/A     REAL,
+    RUSH1stD    INTEGER,
+    Pen         INTEGER,
+    PENYds      INTEGER,
+    1stPy       INTEGER,
+    #Dr         INTEGER,
+    Sc%         REAL,
+    TO%         REAL,
+    Start       REAL,
+    Time        TIME,
+    Plays       REAL,
+    AVGYds      REAL,
+    AVGPts      REAL,
+    PRIMARYKEY(TID))
