@@ -68,8 +68,69 @@ PLAYER STATS
     Vertical   REAL,
     PRIMARYKEY(PID))
 
-  	
-					
+PASSING
+
+   CREATE TABLE PASSING (
+     ptid       INTEGER,
+     Year       INTEGER,
+     Age        INTEGER,
+     Tm         VARCHAR(2),
+     Pos        VARCHAR(2),
+     No.        INTEGER,
+     G          INTEGER,
+     GS         INTEGER,
+     QBrec      VARCHAR(20),
+     Cmp        INTEGER,
+     Att        INTEGER,
+     Cmp%       REAL,
+     Yds        INTEGER,
+     TD         INTEGER,
+     TD%        REAL,
+     Int        INTEGER,
+     Int%       REAL,
+     1D         INTEGER,
+     Lng        INTEGER,
+     Y/A        REAL,
+     AY/A       REAL,
+     Y/C        REAL,
+     Y/G        REAL,
+     Rate       REAL,
+     QBR        REAL,
+     Sk         INTEGER,
+     Yds        INTEGER,
+     NY/A       REAL,
+     ANY/A      REAL,
+     Sk%        REAL,
+     4QC        INTEGER,
+     GWD        INTEGER,
+     AV         INTEGER,
+     PRIMARYKEY(PTID))
+ 	
+ADJUSTED PASSING
+
+  CREATE TABLE ADJ_PASSING (
+     aptid      INTEGER,
+     Year       INTEGER,
+     Age        INTEGER,
+     Tm         VARCHAR(2)
+     Pos        VARCHAR(2),
+     No.        INTEGER,
+     G          INTEGER,
+     GS         INTEGER,
+     QBrec      VARCHAR(20),	
+     Att        INTEGER,
+     Y/A+       REAL,
+     NY/A+      REAL,
+     AY/A+      REAL,
+     ANY/A+     REAL,
+     Cmp%+      REAL,
+     TD%+       REAL,
+     Int%+      REAL,
+     Sack%+     REAL,
+     Rate+      REAL,
+     PRIMARYKEY(APTID))
+
+		
 	QB Table	
 	qbid	name	pos	height	weight	40 yd	etc	
 								
