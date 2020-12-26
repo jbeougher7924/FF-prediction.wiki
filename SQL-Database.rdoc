@@ -1,6 +1,7 @@
-This is how I envision the SQL database, thoughts?	
-	
+= This is how I envision the SQL database, thoughts?	
 
+FANTASY
+	
 
   CREATE TABLE FANTASY (
     ftid       INTEGER,
