@@ -1,5 +1,75 @@
 This is how I envision the SQL database, thoughts?	
-							
+	
+
+
+  CREATE TABLE FANTASY (
+    ftid       INTEGER,
+    year       INTEGER,
+    Age        INTEGER,	
+    G          INTEGER,	 
+    FantPos    VARCHAR(2),
+    FantPt     INTEGER,
+    VBD        INTEGER,
+    PosRank    INTEGER,
+    OvRank     INTEGER,
+    PRIMARYKEY(FTID))	
+
+RUSHING AND RECEIVING
+
+  CREATE TABLE RUSHING_AND_RECEIVING (
+   RERUTID     INTEGER 
+   Year        INTEGER 
+   Age         INTEGER 
+   Tm          VARCHAR(2),
+   Pos         VARCHAR(2),
+   No.         INTEGER,
+   G           INTEGER,
+   GS          INTEGER,
+   Tgt         INTEGER,
+   Rec         INTEGER,
+   RECYds      INTEGER,
+   Y/R         REAL,
+   RECTD       INTEGER,
+   REC1D       INTEGER, 
+   RECLng      INTEGER,
+   R/G	       REAL,
+   RECTY/G     REAL,
+   Ctch%       REAL,
+   Y/Tgt       REAL, 
+   Rush        INTEGER,
+   RUSHYds     INTEGER,
+   RUSHTD      INTEGER,
+   RUSH1D      INTEGER,
+   RUSHLng     INTEGER,
+   RUSHY/A     REAL,
+   RUSHY/G     REAL,
+   RUSHA/G     REAL,
+   Touch       INTEGER,
+   Y/Tch       REAL,
+   YScm        INTEGER,
+   RRTD        INTEGER,
+   FMB         INTEGER,
+   AV          INTEGER,
+   PRIMARYKEY(RERUTID)) 
+
+PLAYER STATS
+
+   CREATE TABLE PLAYER (
+    pid        INTEGER,
+    Year       INTEGER,
+    Pos        VARCHAR(2),
+    Ht         INTEGER,
+    Wt         INTEGER,
+    40yd       REAL,
+    Bench      INTEGER,
+    Broad Jump REAL,
+    Shuttle    REAL,
+    3Cone      REAL,
+    Vertical   REAL,
+    PRIMARYKEY(PID))
+
+  	
+					
 	QB Table	
 	qbid	name	pos	height	weight	40 yd	etc	
 								
@@ -15,7 +85,44 @@ CREATE TABLE QB (
 	PRIMARY KEY (qbid),
 UNIQUE(name));
 
-						
+RECEIVING AND RUSHING
+
+
+  CREATE TABLE RECEIVING_AND_RUSHING(
+   ruretid     INTEGER 
+   Year        INTEGER 
+   Age         INTEGER 
+   Tm          VARCHAR(2),
+   Pos         VARCHAR(2),
+   No.         INTEGER,
+   G           INTEGER,
+   GS          INTEGER, 
+   Rush        INTEGER,
+   RUSHYds     INTEGER,
+   RUSHTD      INTEGER,
+   RUSH1D      INTEGER,
+   RUSHLng     INTEGER,
+   RUSHY/A     REAL,
+   RUSHY/G     REAL,
+   RUSHA/G     REAL,
+   Tgt         INTEGER,
+   Rec         INTEGER,
+   RECYds      INTEGER,
+   Y/R         REAL,
+   RECTD       INTEGER,
+   REC1D       INTEGER, 
+   RECLng      INTEGER,
+   R/G	       REAL,
+   RECTY/G     REAL,
+   Ctch%       REAL,
+   Y/Tgt       REAL,
+   Touch       INTEGER,
+   Y/Tch       REAL,
+   YScm        INTEGER,
+   RRTD        INTEGER,
+   FMB         INTEGER,
+   AV          INTEGER,
+   PRIMARYKEY(RURETID)) 					
 	Statistics	
 	qbid	ptid	ftid	etc	year	
 						
