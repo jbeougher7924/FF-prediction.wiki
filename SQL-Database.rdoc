@@ -52,6 +52,47 @@ RUSHING AND RECEIVING
    AV          INTEGER,
    PRIMARYKEY(RERUTID)) 
 
+
+
+RECEIVING AND RUSHING
+
+
+  CREATE TABLE RECEIVING_AND_RUSHING(
+   ruretid     INTEGER 
+   Year        INTEGER 
+   Age         INTEGER 
+   Tm          VARCHAR(2),
+   Pos         VARCHAR(2),
+   No.         INTEGER,
+   G           INTEGER,
+   GS          INTEGER, 
+   Rush        INTEGER,
+   RUSHYds     INTEGER,
+   RUSHTD      INTEGER,
+   RUSH1D      INTEGER,
+   RUSHLng     INTEGER,
+   RUSHY/A     REAL,
+   RUSHY/G     REAL,
+   RUSHA/G     REAL,
+   Tgt         INTEGER,
+   Rec         INTEGER,
+   RECYds      INTEGER,
+   Y/R         REAL,
+   RECTD       INTEGER,
+   REC1D       INTEGER, 
+   RECLng      INTEGER,
+   R/G	       REAL,
+   RECTY/G     REAL,
+   Ctch%       REAL,
+   Y/Tgt       REAL,
+   Touch       INTEGER,
+   Y/Tch       REAL,
+   YScm        INTEGER,
+   RRTD        INTEGER,
+   FMB         INTEGER,
+   AV          INTEGER,
+   PRIMARYKEY(RURETID))
+
 PLAYER STATS
 
    CREATE TABLE PLAYER (
@@ -130,104 +171,19 @@ ADJUSTED PASSING
      Rate+      REAL,
      PRIMARYKEY(APTID))
 
-		
-	QB Table	
-	qbid	name	pos	height	weight	40 yd	etc	
-								
+COMBINED TABLE
 
-CREATE TABLE QB (
-	qbid	VARCHAR(20),	#hash of name
-	name	VARCHAR(20),
-	pos	VARCHAR(2),
-	height 	INTEGER(2),		#combine stats
-	weight	INTEGER(3),
-	40yd	REAL(3),
-	Etc….
-	PRIMARY KEY (qbid),
-UNIQUE(name));
-
-RECEIVING AND RUSHING
-
-
-  CREATE TABLE RECEIVING_AND_RUSHING(
-   ruretid     INTEGER 
-   Year        INTEGER 
-   Age         INTEGER 
-   Tm          VARCHAR(2),
-   Pos         VARCHAR(2),
-   No.         INTEGER,
-   G           INTEGER,
-   GS          INTEGER, 
-   Rush        INTEGER,
-   RUSHYds     INTEGER,
-   RUSHTD      INTEGER,
-   RUSH1D      INTEGER,
-   RUSHLng     INTEGER,
-   RUSHY/A     REAL,
-   RUSHY/G     REAL,
-   RUSHA/G     REAL,
-   Tgt         INTEGER,
-   Rec         INTEGER,
-   RECYds      INTEGER,
-   Y/R         REAL,
-   RECTD       INTEGER,
-   REC1D       INTEGER, 
-   RECLng      INTEGER,
-   R/G	       REAL,
-   RECTY/G     REAL,
-   Ctch%       REAL,
-   Y/Tgt       REAL,
-   Touch       INTEGER,
-   Y/Tch       REAL,
-   YScm        INTEGER,
-   RRTD        INTEGER,
-   FMB         INTEGER,
-   AV          INTEGER,
-   PRIMARYKEY(RURETID)) 					
-	Statistics	
-	qbid	ptid	ftid	etc	year	
-						
-
-CREATE TABLE STATISTICS (
-	qbid	VARCHAR(20),
-	ptid	VARCHAR(20),
-	ftid	VARCHAR(20),
-	etc…,
-year	INTEGER(4),
-PRIMARY KEY(qbid, year),
-FOREIGN KEY(qbid) REFERENCES QB(qbid),
-FOREIGN KEY(ptid) REFERENCES PASSING(ptid),
-FOREIGN KEY(ftid) REFERENCES FANTASY(ftid));
-								
-	Passing	
-	ptid	qbid	year	age	tm 	no	etc	
-								
-
-CREATE TABLE PASSING (
-ptid	VARCHAR(20),
-qbid	VARCHAR(20),
-year	INTEGER NOT NULL,
-age	INTEGER,
-tm	VARCHAR(3),
-no	INTEGER,
-G	INTEGER,
-etc….,
-PRIMARY KEY (ptid),	#combination of qbid and year
-FOREIGN KEY(qbid) REFERENCES QB(qbid));
-
-								
-	Fantasy	
-	ftid	qbid	year	age	G	pts	etc	
-								
-
-CREATE TABLE FANTASY (
-	ftid	VARCHAR(20),
-qbid 	VARCHAR(20),
-	year	INTEGER NOT NULL,
-	age	INTEGER,
-	G	INTEGER,
-	Pts	INTEGER,
-	Etc….
-	PRIMARY KEY (ftid),
-	FOREIGN KEY(qbid) REFERENCES QB(qbid));
-
+   CREATE TABLE COMBINED (
+     pid        INTEGER,
+     year       INTEGER,
+     ptid       INTEGER,
+     aptid      INTEGER,
+     ruretid    INTEGER,
+     rerutid    INTEGER,
+     ftid       INTEGER,  
+     FOREIGNKEY(PID) REFERENCES COMBINE(PID),
+     FOREIGNKEY(PTID) REFERENCES PASSING(PTID),
+     FOREIGNKEY(APTID) REFERENCES ADJ_PASSING(APTID),
+     FOREIGNKEY(RURETID) REFERENCES RUSHING_AND_RECEIVING(RURETID),
+     FOREIGNKEY(RERUTID) REFERENCES RECEIVING_AND_RUSHING(RERUTID),
+     FOREIGNKEY(FTID) REFERENCES FANTASY(FTID))
