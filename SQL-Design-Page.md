@@ -3,7 +3,5 @@
 ### Database File Name:
 * PlayerData.db
 ### Tables: 
-* QB
-* RB
-* TE
+### [[Template|Template Page]]
 
