@@ -3,5 +3,5 @@
 ### Database File Name:
 * PlayerData.db
 ### Tables: 
-### [[Template|Template Page]]
+### [[SQL Database Tables|SQL Database Page]]
 
