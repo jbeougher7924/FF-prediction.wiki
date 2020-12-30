@@ -2,56 +2,57 @@
 
 FANTASY
 	
-
-  CREATE TABLE FANTASY (
-    ftid       INTEGER,
-    year       INTEGER,
-    Age        INTEGER,	
-    G          INTEGER,	 
-    FantPos    VARCHAR(2),
-    FantPt     INTEGER,
-    VBD        INTEGER,
-    PosRank    INTEGER,
-    OvRank     INTEGER,
-    PRIMARYKEY(FTID))	
+        CREATE TABLE "FANTASY" (
+        "ftid"	INTEGER,
+        "year"	INTEGER,
+        "age"	INTEGER,
+        "G"	INTEGER,
+        "FantPos"	INTEGER,
+        "FantPt"	INTEGER,
+        "VBD"	INTEGER,
+        "PosRank"	INTEGER,
+        "OvRank"	INTEGER,
+        PRIMARY KEY("ftid")
+        );	
 
 RUSHING AND RECEIVING
 
-  CREATE TABLE RUSHING_AND_RECEIVING (
-   RERUTID     INTEGER 
-   Year        INTEGER 
-   Age         INTEGER 
-   Tm          VARCHAR(2),
-   Pos         VARCHAR(2),
-   No.         INTEGER,
-   G           INTEGER,
-   GS          INTEGER,
-   Tgt         INTEGER,
-   Rec         INTEGER,
-   RECYds      INTEGER,
-   Y/R         REAL,
-   RECTD       INTEGER,
-   REC1D       INTEGER, 
-   RECLng      INTEGER,
-   R/G	       REAL,
-   RECTY/G     REAL,
-   Ctch%       REAL,
-   Y/Tgt       REAL, 
-   Rush        INTEGER,
-   RUSHYds     INTEGER,
-   RUSHTD      INTEGER,
-   RUSH1D      INTEGER,
-   RUSHLng     INTEGER,
-   RUSHY/A     REAL,
-   RUSHY/G     REAL,
-   RUSHA/G     REAL,
-   Touch       INTEGER,
-   Y/Tch       REAL,
-   YScm        INTEGER,
-   RRTD        INTEGER,
-   FMB         INTEGER,
-   AV          INTEGER,
-   PRIMARYKEY(RERUTID)) 
+         CREATE TABLE "RUSHING_AND_RECEIVING" (
+        "RERUTID"	INTEGER,
+        "year"		INTEGER,
+        "age"		INTEGER,
+        "Tm"		VARCHAR(2),
+        "Pos"		VARCHAR(2),
+        "Number"	INTEGER,
+        "G"		INTEGER,
+        "GS"		INTEGER,
+        "TGT"		INTEGER,
+        "Rec"		INTEGER,
+        "RECYds"	INTEGER,
+        "Y-R"		REAL,
+        "RECTD"		INTEGER,
+        "REC1D"		INTEGER,
+        "RECLng"	INTEGER,
+        "R-G"		REAL,
+        "RECTY-G"	REAL,
+        "Ctch"		REAL,        
+        "Y-Tgt"		REAL,
+        "Rush"		INTEGER,
+        "RUSHYds"	INTEGER,
+        "RUSHTD"	INTEGER,
+        "RUSH1D"	INTEGER,
+        "RUSHLng"	INTEGER,
+        "RUSHY-A"	Real,
+        "RUSHY-G"	Real,
+        "RUSHA-G"	Real,
+        "Touch"         INTEGER,
+        "Y/Tch"         REAL,
+        "YScm"          INTEGER,
+        "RRTD"          INTEGER,
+        "FMB"           INTEGER,
+        "AV"            INTEGER,
+        PRIMARY KEY("RERUTID")
+        );	 
 
 
 
