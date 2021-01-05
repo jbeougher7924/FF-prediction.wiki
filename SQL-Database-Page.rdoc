@@ -21,7 +21,7 @@ RUSHING AND RECEIVING
         "RERUTID"	INTEGER,
         "year"		INTEGER,
         "age"		INTEGER,
-        "Tm"		VARCHAR(2),
+        "TID"		INTEGER,
         "Pos"		VARCHAR(2),
         "Number"	INTEGER,
         "G"		INTEGER,
@@ -55,46 +55,6 @@ RUSHING AND RECEIVING
         );	 
 
 
-
-RECEIVING AND RUSHING
-
-
-  CREATE TABLE RECEIVING_AND_RUSHING(
-   ruretid     INTEGER 
-   Year        INTEGER 
-   Age         INTEGER 
-   Tm          VARCHAR(2),
-   Pos         VARCHAR(2),
-   No.         INTEGER,
-   G           INTEGER,
-   GS          INTEGER, 
-   Rush        INTEGER,
-   RUSHYds     INTEGER,
-   RUSHTD      INTEGER,
-   RUSH1D      INTEGER,
-   RUSHLng     INTEGER,
-   RUSHY/A     REAL,
-   RUSHY/G     REAL,
-   RUSHA/G     REAL,
-   Tgt         INTEGER,
-   Rec         INTEGER,
-   RECYds      INTEGER,
-   Y/R         REAL,
-   RECTD       INTEGER,
-   REC1D       INTEGER, 
-   RECLng      INTEGER,
-   R/G	       REAL,
-   RECTY/G     REAL,
-   Ctch%       REAL,
-   Y/Tgt       REAL,
-   Touch       INTEGER,
-   Y/Tch       REAL,
-   YScm        INTEGER,
-   RRTD        INTEGER,
-   FMB         INTEGER,
-   AV          INTEGER,
-   PRIMARYKEY(RURETID))
-
 PLAYER STATS
 
    CREATE TABLE PLAYER (
@@ -117,7 +77,7 @@ PASSING
      ptid       INTEGER,
      Year       INTEGER,
      Age        INTEGER,
-     Tm         VARCHAR(2),
+     TID        INTEGER,
      Pos        VARCHAR(2),
      No.        INTEGER,
      G          INTEGER,
@@ -155,7 +115,7 @@ ADJUSTED PASSING
      aptid      INTEGER,
      Year       INTEGER,
      Age        INTEGER,
-     Tm         VARCHAR(2)
+     TID        INTEGER,
      Pos        VARCHAR(2),
      No.        INTEGER,
      G          INTEGER,
@@ -193,7 +153,7 @@ COMBINED TABLE
      FOREIGNKEY(FTID) REFERENCES FANTASY(FTID))
 
 
-TEAM STATS
+TEAM STATS - probably needs a primary key
 
   CREATE TABLE TEAM (
     tid         INTEGER,
