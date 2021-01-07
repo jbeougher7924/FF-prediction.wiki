@@ -69,7 +69,8 @@ PLAYER STATS
     "Shuttle"    REAL,
     "3Cone"      REAL,
     "Vertical"   REAL,
-    PRIMARYKEY("pid"))
+    PRIMARY KEY("pid")
+    );
 
 PASSING
 
@@ -107,7 +108,8 @@ PASSING
      "4QC"        INTEGER,
      "GWD"        INTEGER,
      "AV"         INTEGER,
-     PRIMARYKEY("ptid"))
+     PRIMARY KEY("ptid")
+    );
  	
 ADJUSTED PASSING
 
@@ -131,7 +133,8 @@ ADJUSTED PASSING
      "Int%+"      REAL,
      "Sack%+"     REAL,
      "Rate+"      REAL,
-     PRIMARYKEY("aptid"))
+     PRIMARY KEY("aptid")
+     );
 
 COMBINED TABLE
 
@@ -143,12 +146,13 @@ COMBINED TABLE
      "aptid"      INTEGER,
      "ruretid"    INTEGER,
      "ftid"       INTEGER,  
-     FOREIGNKEY("PID") REFERENCES COMBINE("PID"),
-     FOREIGNKEY("TTID") REFERENCES TEAM("TTID")
-     FOREIGNKEY("PTID") REFERENCES PASSING("PTID"),
-     FOREIGNKEY("APTID") REFERENCES ADJ_PASSING("APTID"),
-     FOREIGNKEY("RURETID") REFERENCES RUSHING_AND_RECEIVING("RURETID"),
-     FOREIGNKEY("FTID") REFERENCES FANTASY("FTID"))
+     FOREIGN KEY("PID") REFERENCES COMBINE("PID"),
+     FOREIGN KEY("TTID") REFERENCES TEAM("TTID")
+     FOREIGN KEY("PTID") REFERENCES PASSING("PTID"),
+     FOREIGN KEY("APTID") REFERENCES ADJ_PASSING("APTID"),
+     FOREIGN KEY("RURETID") REFERENCES RUSHING_AND_RECEIVING("RURETID"),
+     FOREIGN KEY("FTID") REFERENCES FANTASY("FTID")
+    );
 
 
 TEAM STATS - probably needs a primary key
@@ -188,4 +192,5 @@ TEAM STATS - probably needs a primary key
     "Plays"       REAL,
     "AVGYds"      REAL,
     "AVGPts"      REAL,
-    PRIMARYKEY("ttid"))
+    PRIMARY KEY("ttid")
+    );
