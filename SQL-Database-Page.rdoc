@@ -141,7 +141,7 @@ COMBINED TABLE
 
    CREATE TABLE "COMBINED" (
      "pid"        INTEGER,
-     "ttid"        INTEGER,
+     "TMID"        INTEGER,
      "year"       INTEGER,
      "ptid"       INTEGER,
      "aptid"      INTEGER,
