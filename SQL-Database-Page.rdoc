@@ -17,7 +17,7 @@ FANTASY
 
 RUSHING AND RECEIVING
 
-        CREATE TABLE "RUSHING_AND_RECEIVING" (
+        CREATE TABLE "Rushing and Receiving" (
                 "index"   INTEGER,
                 "ruretid"	INTEGER,
                 "year"		INTEGER,
