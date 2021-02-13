@@ -60,6 +60,7 @@ PLAYER STATS
 
    CREATE TABLE "PLAYER" (
     "pid"        INTEGER,
+    "name"       VARCHAR(20), 
     "Year"       INTEGER,
     "Pos"        VARCHAR(2),
     "Ht"         INTEGER,
@@ -141,7 +142,6 @@ COMBINED TABLE
 
    CREATE TABLE "COMBINED" (
      "pid"        INTEGER,
-     "name"       VARCHAR(20), 
      "TMID"        INTEGER,
      "year"       INTEGER,
      "ptid"       INTEGER,
