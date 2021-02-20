@@ -157,11 +157,9 @@ COMBINED TABLE
     );
 
 
-TEAM STATS - probably needs a primary key
-
   CREATE TABLE "TEAM" (
     "ttid"        INTEGER,
-    "tid"         INTEGER,
+    "TMID"         INTEGER,
     "year"        INTEGER,
     "Player"      VARCHAR(20),
     "PF"          INTEGER,
@@ -196,3 +194,41 @@ TEAM STATS - probably needs a primary key
     "AVGPts"      REAL,
     PRIMARY KEY("ttid")
     );
+
+CREATE TABLE "Yearly_Stats" (
+          "ytid"          INTEGER,
+          "pid"           INTEGER,
+          "Year"          INTEGER,
+          "G#"            INTEGER,
+          "Week"          INTEGER,
+          "Age"           REAL,
+          "TmID"          INTEGER,
+          "away"          INTEGER,
+          "Opp_TmID"      INTEGER,	
+          "Result"        VARCHAR(20),
+          "GS"            INTEGER,
+          "Rush_Att"      INTEGER,
+          "Rush_Yds"      INTEGER,
+          "Rush_YA"       REAL,
+          "Rush_TD"       INTEGER,
+          "Tgt"           INTEGER,
+          "Rec"           INTEGER,
+          "Rec_Yds"       INTEGER,
+          "RecYR"         REAL,
+          "Rec_TD"        INTEGER,
+          "Ctch%"         REAL,
+          "YTgt"          REAL,
+          "cmp"           INTEGER,
+          "pass_Att"      INTEGER,
+          "Cmp%"          REAL,
+          "pass_Yds"      INTEGER,
+          "pass_TD"       INTEGER,
+          "Int"           INTEGER,
+          "pass_Rate"     REAL,
+          "Sack"          INTEGER,
+          "Sack_yds"      INTEGER,
+          "Pass_YA"       REAL,
+          "PASS_AYA"      REAL,
+          PRIMARY KEY("ytid"),
+          FOREIGN KEY("pid") REFERENCES COMBINE("PID")
+          );
