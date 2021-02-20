@@ -198,7 +198,7 @@ TEAM
 
 Yearly Stats
 
-CREATE TABLE "Yearly_Stats" (
+    CREATE TABLE "Yearly_Stats" (
           "ytid"          INTEGER,
           "pid"           INTEGER,
           "Year"          INTEGER,
