@@ -156,6 +156,7 @@ COMBINED TABLE
      FOREIGN KEY("FTID") REFERENCES FANTASY("FTID")
     );
 
+TEAM
 
   CREATE TABLE "TEAM" (
     "ttid"        INTEGER,
@@ -194,6 +195,8 @@ COMBINED TABLE
     "AVGPts"      REAL,
     PRIMARY KEY("ttid")
     );
+
+Yearly Stats
 
 CREATE TABLE "Yearly_Stats" (
           "ytid"          INTEGER,
